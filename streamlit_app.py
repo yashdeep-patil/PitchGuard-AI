@@ -40,7 +40,7 @@ with st.sidebar:
     st.write("LLM: GPT-OSS-20B")
     st.write("PDF parser: PyPDF")
     st.write("Validation: Pydantic")
-    st.write("Inference: FreeLLMAPI")
+    st.write("Inference: Groq / OpenAI-compatible API")
 
     st.divider()
 
@@ -81,7 +81,7 @@ else:
     )
 
     st.caption(
-        "Live analysis requires FreeLLMAPI to be running. "
+        "Live analysis requires a configured LLM API. "
         "Document text may be sent to the configured LLM provider."
     )
 

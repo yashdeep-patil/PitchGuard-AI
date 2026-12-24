@@ -296,16 +296,19 @@ For supporting_evidence, use objects containing page and quote.
         "pages": files[0]["pages"]
     }
 
-    load_dotenv(".env", override=True)
+    load_dotenv(".env", override=False)
 
     api_key = os.getenv("OPENAI_API_KEY")
     base_url = os.getenv("OPENAI_BASE_URL")
 
     if not api_key or not base_url:
-        raise RuntimeError("FreeLLMAPI is not configured.")
+        raise RuntimeError("LLM API is not configured.")
 
-    if base_url.rstrip("/") != "http://127.0.0.1:31415/v1":
-        raise RuntimeError("Expected the local FreeLLMAPI gateway.")
+    if base_url.rstrip("/") not in {
+        "http://127.0.0.1:31415/v1",
+        "https://api.groq.com/openai/v1",
+    }:
+        raise RuntimeError("Unsupported LLM API endpoint.")
 
     client = OpenAI(
         api_key=api_key,
@@ -315,7 +318,7 @@ For supporting_evidence, use objects containing page and quote.
     )
 
     response = client.chat.completions.create(
-        model=os.getenv("PITCHGUARD_MODEL", "gpt-oss-20b"),
+        model=os.getenv("PITCHGUARD_MODEL", "openai/gpt-oss-20b"),
         max_completion_tokens=5000,
         reasoning_effort="low",
         messages=[

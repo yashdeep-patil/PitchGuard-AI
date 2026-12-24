@@ -62,7 +62,7 @@ flowchart TD
 | Programming language | Python 3.12 |
 | PDF parsing | PyPDF |
 | Language model | GPT-OSS-20B |
-| LLM integration | OpenAI-compatible SDK / FreeLLMAPI |
+| LLM integration | OpenAI-compatible SDK / Groq |
 | Schema validation | Pydantic |
 | Consistency checks | Python and Decimal |
 | Testing | Pytest |
@@ -100,16 +100,16 @@ pip install -r requirements.txt
 
 ## LLM Configuration
 
-The current implementation uses a locally running FreeLLMAPI gateway.
+The application supports direct Groq inference and an optional local FreeLLMAPI gateway.
 
-Ensure FreeLLMAPI is configured with an available provider supporting the selected model.
+Create a Groq API key at https://console.groq.com/keys. Free-tier usage is subject to provider rate limits.
 
 Create a `.env` file from `.env.example`:
 
 ```env
-OPENAI_API_KEY=your_freellmapi_key
-OPENAI_BASE_URL=http://127.0.0.1:31415/v1/
-PITCHGUARD_MODEL=gpt-oss-20b
+OPENAI_API_KEY=your_groq_api_key
+OPENAI_BASE_URL=https://api.groq.com/openai/v1/
+PITCHGUARD_MODEL=openai/gpt-oss-20b
 ```
 
 Keep the local gateway running before starting an analysis.
@@ -124,7 +124,7 @@ startup pitch decks and exploring page-level evidence.
 Install the UI dependencies:
 
 ```bash
-pip install -r requirements-ui.txt
+pip install -r requirements.txt
 ```
 
 Launch the application:
@@ -140,7 +140,7 @@ Open http://localhost:8501 in your browser.
 - **Sample mode:** Explore genuine, previously generated LLM
   results without an API key.
 - **Live analysis:** Upload a PDF and generate a new analysis
-  using the configured FreeLLMAPI gateway.
+  using the configured LLM provider.
 
 The interface includes metric tables, inconsistency detection,
 claim assessment, page-level evidence and downloadable JSON

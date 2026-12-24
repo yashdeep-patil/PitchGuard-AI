@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 from pathlib import Path
 
 from src.model_extractor import extract_pitch_metrics
@@ -19,6 +19,16 @@ def analyze(pdf_path):
     print("[1/4] Extracting metrics and claims...")
 
     extraction = extract_pitch_metrics(pdf)
+
+    if (
+        extraction.get("rejected_evidence")
+        and not extraction.get("metrics")
+        and not extraction.get("claims")
+    ):
+        raise RuntimeError(
+            "All extracted evidence failed validation. "
+            "Please retry the analysis."
+        )
 
     print("[2/4] Detecting inconsistencies...")
 
