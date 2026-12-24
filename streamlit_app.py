@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 import tempfile
 
@@ -125,10 +125,35 @@ else:
 
             except Exception as exc:
 
-                st.error(
-                    f"Analysis failed ({type(exc).__name__}). "
-                    "Check the PDF, gateway and provider quota."
-                )
+                from pydantic import ValidationError
+                from openai import RateLimitError
+
+                if isinstance(exc, ValidationError):
+
+                    st.error("The LLM returned an invalid response structure.")
+
+                    details = [
+                        {
+                            "field": ".".join(map(str, error["loc"])),
+                            "error": error["type"]
+                        }
+                        for error in exc.errors()
+                    ]
+
+                    st.json(details)
+
+                elif isinstance(exc, RateLimitError):
+
+                    st.warning(
+                        "Provider rate limit reached. "
+                        "Wait for the quota to reset before retrying."
+                    )
+
+                else:
+
+                    st.error(
+                        f"Analysis failed: {type(exc).__name__}"
+                    )
 
         if st.session_state.get("document_id") == document_id:
 
