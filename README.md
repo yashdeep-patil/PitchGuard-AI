@@ -1,5 +1,22 @@
 # PitchGuard AI
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://pitchguard-ai.streamlit.app/)
+![Tests](https://img.shields.io/badge/Tests-20%20Passed-brightgreen)
+![LLM](https://img.shields.io/badge/LLM-GPT--OSS--20B-blue)
+
+## Live Demo
+
+**[Launch PitchGuard AI](https://pitchguard-ai.streamlit.app/)**
+
+- Analyze startup pitch deck PDFs using Groq-powered LLM inference.
+- Explore pre-generated sample results without an API key.
+- Review page-level evidence, inconsistencies and unsupported claims.
+- Download structured JSON and Markdown reports.
+
+Live analysis is subject to Groq free-tier rate limits. Sample results remain available without inference.
+
+
+
 **LLM-powered startup pitch deck analysis with page-level evidence.**
 
 PitchGuard AI analyzes startup pitch deck PDFs to extract key business metrics, identify conflicting information, and flag claims that lack sufficient supporting evidence within the document.
