@@ -1,5 +1,3 @@
-# PitchGuard-AI
-LLM-powered startup pitch deck analysis with metric extraction, inconsistency detection and page-level evidence.
 # PitchGuard AI
 
 **LLM-powered startup pitch deck analysis with page-level evidence.**
@@ -294,22 +292,6 @@ reference test included in this repository.
 - LLM responses may vary between runs.
 - Free provider availability and rate limits may affect live inference.
 - Document text may be transmitted to the configured LLM provider. Only analyze documents that you are authorized to share.
-
-## Implementation and Attribution
-
-PitchGuard AI adapts the page-level PDF extraction approach from [Diligence](https://github.com/beastofbayarea/diligence), distributed under the MIT License.
-
-Assignment-specific contributions include:
-
-- FreeLLMAPI integration.
-- Structured business metric extraction.
-- Numeric normalization and inconsistency detection.
-- Document-grounded claim assessment.
-- Page-level quotation validation.
-- Combined analysis reports and command-line workflow.
-- Synthetic evaluation dataset and automated tests.
-
-The adaptation was developed with AI-assisted coding and locally tested by Yashdeep Patil.
 
 ## Author
 
