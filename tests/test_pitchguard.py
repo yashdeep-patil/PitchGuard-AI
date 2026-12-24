@@ -286,3 +286,35 @@ def test_markdown_report_contains_findings():
     assert "Unsupported Claim Flags" in markdown
     assert "USD 2,000,000" in markdown
     assert "Page 6" in markdown
+
+
+@pytest.mark.parametrize(
+    "category",
+    [
+        "registered users",
+        "registered_users",
+        "REGISTERED-USERS"
+    ]
+)
+def test_metric_category_aliases(monkeypatch, category):
+
+    mock_llm(monkeypatch, {
+        "metrics": [
+            {
+                "metric": category,
+                "label": "Registered users",
+                "value_text": "10,000",
+                "period": "December 2025",
+                "status": "actual",
+                "page": 3,
+                "quote": "Registered users in December 2025: 10,000."
+            }
+        ],
+        "claims": []
+    })
+
+    result = extract_pitch_metrics(PDF)
+
+    assert len(result["metrics"]) == 1
+    assert result["metrics"][0]["metric"] == "users"
+    assert result["rejected_evidence"] == []

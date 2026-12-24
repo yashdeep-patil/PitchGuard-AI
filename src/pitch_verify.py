@@ -1,4 +1,4 @@
-﻿import re
+import re
 
 from decimal import Decimal
 from itertools import combinations
@@ -263,6 +263,12 @@ uncertain:
 Rules:
 - Repetition of a claim is not supporting evidence.
 - The original assertion alone is not supporting evidence.
+- A supported classification requires a distinct, verbatim
+  supporting quotation with its page number.
+- If no distinct supporting evidence exists, classify the
+  claim as unsupported and return empty supporting_evidence.
+- An external attribution is not independent verification.
+- Do not invent citations or cite repeated assertions as proof.
 - Do not use outside knowledge or invent evidence.
 - Supporting quotations must be copied exactly from the PDF.
 - Explain which evidence is missing when flagging a claim.
@@ -310,7 +316,8 @@ For supporting_evidence, use objects containing page and quote.
 
     response = client.chat.completions.create(
         model=os.getenv("PITCHGUARD_MODEL", "gpt-oss-20b"),
-        max_completion_tokens=8192,
+        max_completion_tokens=5000,
+        reasoning_effort="low",
         messages=[
             {
                 "role": "system",

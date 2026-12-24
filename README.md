@@ -16,7 +16,7 @@ Developed as an AI/ML internship technical assignment for Venture Launcher.
 | Business metrics extracted | 8 |
 | Numeric inconsistencies detected | 2 |
 | Unsupported claims flagged | 2 |
-| Automated tests passed | 17/17 |
+| Automated tests passed | 20/20 |
 
 The sample uses a fictional startup, OrbitDesk, with deliberately conflicting metrics and unsupported assertions. The included results were generated through actual LLM inference, not manually constructed.
 
@@ -69,6 +69,7 @@ flowchart TD
 | Consistency checks | Python and Decimal |
 | Testing | Pytest |
 | Output | JSON and Markdown |
+| Web interface | Streamlit |
 
 ## Installation
 
@@ -116,6 +117,36 @@ PITCHGUARD_MODEL=gpt-oss-20b
 Keep the local gateway running before starting an analysis.
 
 Inference can operate within available provider free-tier quotas. No paid OpenAI subscription or API key is required for the tested configuration.
+
+## Interactive Web Application
+
+PitchGuard AI includes a Streamlit interface for analyzing
+startup pitch decks and exploring page-level evidence.
+
+Install the UI dependencies:
+
+```bash
+pip install -r requirements-ui.txt
+```
+
+Launch the application:
+
+```bash
+python -m streamlit run streamlit_app.py
+```
+
+Open http://localhost:8501 in your browser.
+
+### Application Modes
+
+- **Sample mode:** Explore genuine, previously generated LLM
+  results without an API key.
+- **Live analysis:** Upload a PDF and generate a new analysis
+  using the configured FreeLLMAPI gateway.
+
+The interface includes metric tables, inconsistency detection,
+claim assessment, page-level evidence and downloadable JSON
+and Markdown reports.
 
 ## Usage
 
@@ -197,7 +228,7 @@ Run the automated test suite:
 python -m pytest tests -v
 ```
 
-The 17 tests cover:
+The 20 tests cover:
 
 - Numeric normalization.
 - Numeric inconsistency detection.
@@ -236,6 +267,23 @@ PitchGuard-AI/
 ├── LICENSE
 └── README.md
 ```
+
+## Real-World Evaluation
+
+The pipeline was additionally tested using the publicly
+available Buffer pitch deck containing 13 pages.
+
+The application successfully completed live extraction,
+claim review and report generation. The evaluation exposed
+limitations in metric completeness, timeline interpretation,
+provider token limits and supporting-evidence assessment.
+
+These findings motivated category normalization, more explicit
+extraction prompts, reporting-context validation and conservative
+handling of uncertain claims.
+
+The controlled OrbitDesk evaluation remains the reproducible
+reference test included in this repository.
 
 ## Limitations
 

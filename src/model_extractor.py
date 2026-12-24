@@ -104,7 +104,8 @@ def extract_pitch_metrics(pdf_path):
 
     response = client.chat.completions.create(
         model=os.getenv("PITCHGUARD_MODEL", "gpt-oss-20b"),
-        max_completion_tokens=8192,
+        max_completion_tokens=5000,
+        reasoning_effort="low",
         messages=[
             {
                 "role": "user",
@@ -132,9 +133,37 @@ def extract_pitch_metrics(pdf_path):
         output
     ).strip()
 
-    extraction = Extraction.model_validate(
-        json.loads(output)
-    )
+    raw = json.loads(output)
+
+    metric_aliases = {
+        "total_users": "users",
+        "registered_users": "users",
+        "active_users": "users",
+        "monthly_active_users": "users",
+        "daily_active_users": "users",
+        "paying_users": "users",
+        "annual_revenue": "revenue",
+        "monthly_revenue": "revenue",
+        "annual_revenue_run_rate": "revenue",
+        "projected_revenue": "revenue",
+        "arr": "revenue",
+        "mrr": "revenue",
+        "funding_ask": "funding",
+        "funding_raised": "funding",
+        "previously_raised_funding": "funding",
+    }
+
+    if isinstance(raw, dict):
+        for item in raw.get("metrics", []):
+            if isinstance(item, dict):
+                category = item.get("metric")
+                if isinstance(category, str):
+                    category = re.sub(r"[\s_-]+", "_", category.strip().lower())
+                    item["metric"] = metric_aliases.get(
+                        category, category
+                    )
+
+    extraction = Extraction.model_validate(raw)
 
     def normalize(text):
         return " ".join(text.split())
@@ -172,7 +201,60 @@ def extract_pitch_metrics(pdf_path):
             })
             continue
 
-        metrics.append(item.model_dump())
+        metric = item.model_dump()
+
+        notes = []
+
+        period = metric.get("period")
+
+        if period:
+            is_date = bool(re.search(
+                r"\b(?:19|20)\d{2}\b|"
+                r"\bq[1-4]\b|"
+                r"\b(?:january|february|march|april|may|june|july|"
+                r"august|september|october|november|december)\b",
+                period,
+                re.IGNORECASE
+            ))
+
+            if (
+                not is_date
+                or normalize(period).casefold()
+                not in normalize(item.quote).casefold()
+            ):
+                metric["period"] = None
+                notes.append(
+                    "Reporting period could not be verified "
+                    "from the cited quotation."
+                )
+
+        page_heading = pages[item.page][:150].lower()
+
+        is_timeline = bool(re.search(
+            r"\b(milestones?|roadmap|timeline)\b",
+            page_heading
+        ))
+
+        achievement_confirmed = bool(re.search(
+            r"\b(achieved|reached|recorded|reported|completed)\b",
+            item.quote,
+            re.IGNORECASE
+        ))
+
+        if (
+            is_timeline
+            and metric["status"] in {"actual", "historical"}
+            and not achievement_confirmed
+        ):
+            metric["status"] = "unknown"
+            notes.append(
+                "Timeline entry does not explicitly confirm achievement."
+            )
+
+        if notes:
+            metric["validation_notes"] = notes
+
+        metrics.append(metric)
 
     for item in extraction.claims:
 

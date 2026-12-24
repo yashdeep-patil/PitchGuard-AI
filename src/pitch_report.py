@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 
 
@@ -183,6 +183,30 @@ def render_markdown(report):
             f"- **{review['status']}**: "
             f"{review['claim']} - {review['reason']}"
         )
+
+    lines.extend(["", "## Claims Requiring Further Review", ""])
+
+    uncertain = [
+        review for review in report["claim_reviews"]
+        if review["status"] == "uncertain"
+    ]
+
+    if uncertain:
+        lines.append(
+            f"{len(uncertain)} claims could not be conclusively assessed."
+        )
+
+        for review in uncertain:
+            lines.append("")
+            lines.append(f"- Claim: {review['claim']}")
+            lines.append(f"- Reason: {review['reason']}")
+
+            for evidence in review["evidence"]:
+                lines.append(
+                    f"- Page {evidence['page']}: {evidence['quote']}"
+                )
+    else:
+        lines.append("No uncertain claims reported.")
 
     lines.extend(["", "## Coverage and Limitations", ""])
 
