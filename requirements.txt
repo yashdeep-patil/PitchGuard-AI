@@ -1,0 +1,4 @@
+pypdf==7.4.2
+openai==3.76.1
+python-dotenv==1.2.4
+pydantic==2.14.4

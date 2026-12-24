@@ -1,0 +1,93 @@
+{
+  "source_file": "orbitdesk_pitch_deck.pdf",
+  "model": "openai/gpt-oss-20b",
+  "total_pages": 6,
+  "unreadable_pages": [],
+  "metrics": [
+    {
+      "metric": "revenue",
+      "label": "Annual revenue",
+      "value_text": "USD 500,000",
+      "period": "2025",
+      "status": "actual",
+      "page": 2,
+      "quote": "Actual annual revenue in 2025 was USD 500,000."
+    },
+    {
+      "metric": "revenue",
+      "label": "Projected annual revenue",
+      "value_text": "USD 1,200,000",
+      "period": "2026",
+      "status": "projected",
+      "page": 2,
+      "quote": "Projected annual revenue for 2026 is USD 1,200,000."
+    },
+    {
+      "metric": "revenue",
+      "label": "Annual revenue",
+      "value_text": "USD 750,000",
+      "period": "2025",
+      "status": "actual",
+      "page": 4,
+      "quote": "Actual annual revenue in 2025 was USD 750,000."
+    },
+    {
+      "metric": "users",
+      "label": "Registered users",
+      "value_text": "10,000",
+      "period": "December 2025",
+      "status": "actual",
+      "page": 3,
+      "quote": "Registered users in December 2025: 10,000."
+    },
+    {
+      "metric": "users",
+      "label": "Monthly active users",
+      "value_text": "4,000",
+      "period": "December 2025",
+      "status": "actual",
+      "page": 3,
+      "quote": "Monthly active users in December 2025: 4,000."
+    },
+    {
+      "metric": "users",
+      "label": "Registered users",
+      "value_text": "15,000",
+      "period": "December 2025",
+      "status": "actual",
+      "page": 4,
+      "quote": "Registered users in December 2025: 15,000."
+    },
+    {
+      "metric": "funding",
+      "label": "Seed funding requested",
+      "value_text": "USD 2,000,000",
+      "period": null,
+      "status": "requested",
+      "page": 5,
+      "quote": "Current seed funding requested: USD 2,000,000."
+    },
+    {
+      "metric": "funding",
+      "label": "Previously raised funding",
+      "value_text": "USD 300,000",
+      "period": null,
+      "status": "historical",
+      "page": 5,
+      "quote": "Previously raised funding: USD 300,000."
+    }
+  ],
+  "claims": [
+    {
+      "claim": "OrbitDesk is the number one workspace automation platform in Asia.",
+      "page": 6,
+      "quote": "OrbitDesk is the number one workspace automation platform in Asia."
+    },
+    {
+      "claim": "Our platform reduces operating costs by 70%.",
+      "page": 6,
+      "quote": "Our platform reduces operating costs by 70%."
+    }
+  ],
+  "rejected_evidence": []
+}

@@ -1,0 +1,91 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "reviews": [
+    {
+      "claim": "OrbitDesk is the number one workspace automation platform in Asia.",
+      "status": "unsupported",
+      "reason": "No supporting data or evidence beyond the claim itself.",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "OrbitDesk is the number one workspace automation platform in Asia."
+        }
+      ],
+      "supporting_evidence": [],
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "claim": "Our platform reduces operating costs by 70%.",
+      "status": "unsupported",
+      "reason": "No supporting data or evidence beyond the claim itself.",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Our platform reduces operating costs by 70%."
+        }
+      ],
+      "supporting_evidence": [],
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "type": "unsupported_claim",
+      "severity": "medium",
+      "claim": "OrbitDesk is the number one workspace automation platform in Asia.",
+      "status": "unsupported",
+      "reason": "No supporting data or evidence beyond the claim itself.",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "OrbitDesk is the number one workspace automation platform in Asia."
+        }
+      ],
+      "supporting_evidence": [],
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "unsupported_claim",
+      "severity": "medium",
+      "claim": "Our platform reduces operating costs by 70%.",
+      "status": "unsupported",
+      "reason": "No supporting data or evidence beyond the claim itself.",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Our platform reduces operating costs by 70%."
+        }
+      ],
+      "supporting_evidence": [],
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}

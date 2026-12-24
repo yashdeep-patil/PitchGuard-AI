@@ -1,0 +1,48 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated analysis and private input documents
+outputs/
+uploads/
+inputs/
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Unused upstream files and integrations
+/personal-resume-job-materials/
+/.github/
+/demo/
+/bench/
+/bench.py
+/app.py
+/dashboard.py
+/run_pipeline.py
+/CITATION.cff
+/CONFIG_REFERENCE.md
+/FEATURE_ROADMAP_RICE.md
+/REPOSITORY_INFO.md
+/src/edgar.py
+/src/fmp.py
+/src/vertex_extractor.py
+/src/env_loader.py
+/src/extractor.py
+/src/memo.py
+/src/model_verifier.py
+/src/utils.py
+/src/verify.py
