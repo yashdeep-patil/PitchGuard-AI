@@ -133,8 +133,6 @@ Launch the application:
 python -m streamlit run streamlit_app.py
 ```
 
-Open http://localhost:8501 in your browser.
-
 ### Application Modes
 
 - **Sample mode:** Explore genuine, previously generated LLM
